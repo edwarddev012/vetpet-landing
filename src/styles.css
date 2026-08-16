@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+/* Si quieres que el body tenga un fondo oscuro global por defecto, lo dejas aquí: */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-slate-900, #0f172a);
+  color: var(--color-slate-100, #f8fafc);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Variables para conmutar colores en la Navbar y elementos dinámicos */
+:root {
+  --bg-navbar: rgba(255, 255, 255, 0.8);
+  --border-navbar: rgba(241, 245, 249, 1);
+  --text-primary: rgba(15, 23, 42, 1);
+  --text-muted: rgba(71, 85, 105, 1);
+}
+
+.dark {
+  --bg-navbar: rgba(15, 23, 42, 0.8);
+  --border-navbar: rgba(30, 41, 59, 1);
+  --text-primary: rgba(255, 255, 255, 1);
+  --text-muted: rgba(203, 213, 225, 1);
+}

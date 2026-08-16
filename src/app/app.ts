@@ -1,12 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { LandingPageComponent } from './components/landing-page/landing-page';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [LandingPageComponent],
+  template: `<app-landing-page></app-landing-page>`,
 })
-export class App {
-  protected readonly title = signal('vetpet');
-}
+export class AppComponent {}
