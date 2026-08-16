@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "npx tailwindcss -i ./src/input.css -o ./src/styles.css && ng serve",
-    "build": "npx tailwindcss -i ./src/input.css -o ./src/styles.css --minify && ng build",
+    "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
