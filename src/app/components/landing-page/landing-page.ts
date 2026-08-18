@@ -4,15 +4,14 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { trigger, style, animate, transition, query, stagger } from '@angular/animations';
 import { SupabaseService } from '../../services/supabase'; // Ajusta la ruta a tu servicio
 
-export class ServicioVetPet {
+export interface ServicioVetPet {
   id?: string;
-  title!: string;
-  desc!: string;
+  title: string;
+  desc: string;
   icon?: string;
   imageUrl?: string;
 }
 
-// Interfaz para la Cita Médica
 export interface CitaVetPet {
   nombre_dueno: string;
   telefono: string;
@@ -26,7 +25,7 @@ export interface CitaVetPet {
 @Component({
   selector: 'app-landing-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule], // <-- Importante: ReactiveFormsModule
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './landing-page.html',
   styleUrls: [],
   animations: [
@@ -81,15 +80,20 @@ export class LandingPageComponent implements OnInit {
   services: ServicioVetPet[] = [];
   servicioSeleccionado: ServicioVetPet | null = null;
 
-  // Formulario Reactivo
+  isDarkMode: boolean = false;
+  menuMovilAbierto: boolean = false;
+
   citaForm!: FormGroup;
 
   private fb = inject(FormBuilder);
   private supabaseService = inject(SupabaseService);
   private cdr = inject(ChangeDetectorRef);
-  isDarkMode: boolean = false;
 
-  ngOnInit() {
+  ngOnInit(): void {
+    // Inicializar Formulario
+    this.inicializarFormulario();
+
+    // Detección de tema oscuro/claro guardado o del sistema
     const temaGuardado = localStorage.getItem('theme');
     const prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -100,9 +104,12 @@ export class LandingPageComponent implements OnInit {
       this.isDarkMode = false;
       document.documentElement.classList.remove('dark');
     }
+
+    // Cargar datos
+    this.cargarServiciosDesdeSupabase();
   }
 
-  toggleDarkMode() {
+  toggleDarkMode(): void {
     this.isDarkMode = !this.isDarkMode;
     if (this.isDarkMode) {
       document.documentElement.classList.add('dark');
@@ -115,14 +122,18 @@ export class LandingPageComponent implements OnInit {
     }
   }
 
-  scrollearA(idSeccion: string) {
+  toggleMenuMovil(): void {
+    this.menuMovilAbierto = !this.menuMovilAbierto;
+  }
+
+  scrollearA(idSeccion: string): void {
     const elemento = document.getElementById(idSeccion);
     if (elemento) {
       elemento.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
-  inicializarFormulario() {
+  inicializarFormulario(): void {
     this.citaForm = this.fb.group({
       nombre_dueno: ['', [Validators.required, Validators.minLength(3)]],
       telefono: ['', [Validators.required, Validators.pattern('^[0-9+ ]{7,15}$')]],
@@ -134,7 +145,7 @@ export class LandingPageComponent implements OnInit {
     });
   }
 
-  async cargarServiciosDesdeSupabase() {
+  async cargarServiciosDesdeSupabase(): Promise<void> {
     try {
       this.cargando = true;
       const datosReales = await this.supabaseService.getDatos<ServicioVetPet>('vetpet_services');
@@ -155,20 +166,20 @@ export class LandingPageComponent implements OnInit {
     }
   }
 
-  abrirModal(servicio: ServicioVetPet) {
+  abrirModal(servicio: ServicioVetPet): void {
     this.servicioSeleccionado = servicio;
-    // Si abren el modal de reserva desde un servicio, preseleccionamos ese servicio en el form
-    this.citaForm.patchValue({ servicio_id: servicio.title });
+    if (this.citaForm) {
+      this.citaForm.patchValue({ servicio_id: servicio.title });
+    }
     document.body.style.overflow = 'hidden';
   }
 
-  cerrarModal() {
+  cerrarModal(): void {
     this.servicioSeleccionado = null;
     document.body.style.overflow = '';
   }
 
-  // Método para procesar el envío de la cita a Supabase
-  async agendarCita() {
+  async agendarCita(): Promise<void> {
     if (this.citaForm.invalid) {
       this.citaForm.markAllAsTouched();
       return;
@@ -178,10 +189,7 @@ export class LandingPageComponent implements OnInit {
     try {
       const datosCita: CitaVetPet = this.citaForm.value;
 
-      // Si tienes una tabla 'citas' en Supabase, la insertamos:
-      // const { error } = await this.supabaseService.supabaseClient.from('citas').insert([datosCita]);
-
-      // Simulación de envío exitoso (2 segundos de respuesta)
+      // Simulación de envío a Supabase (1.5 segundos)
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       this.mensajeExito = true;
@@ -201,11 +209,7 @@ export class LandingPageComponent implements OnInit {
     }
   }
 
-  // Helper para desplazar suavemente la página hasta la sección del formulario
-  scrollearAFormulario() {
-    const el = document.getElementById('seccion-reserva');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+  scrollearAFormulario(): void {
+    this.scrollearA('seccion-reserva');
   }
 }

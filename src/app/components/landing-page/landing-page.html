@@ -1,8 +1,9 @@
 <!-- NAVBAR -->
 <nav
   class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-500 border-b"
-  [ngClass]="isDarkMode ? 'bg-slate-950/80 border-slate-900' : 'bg-white/85 border-slate-100'"
+  [ngClass]="isDarkMode ? 'bg-slate-950 border-slate-900' : 'bg-white border-slate-100'"
 >
+  <!-- Contenedor Superior (Logo + Menú Desktop + Botones) -->
   <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
     <!-- Logo -->
     <div class="flex items-center gap-2 cursor-pointer" (click)="scrollearA('hero-section')">
@@ -15,14 +16,14 @@
       </span>
     </div>
 
-    <!-- Enlaces de Navegación -->
+    <!-- Enlaces Desktop -->
     <div class="hidden md:flex items-center gap-8">
       <button
-        (click)="scrollearA('instalaciones')"
+        (click)="scrollearA('servicios')"
         class="text-sm font-medium hover:text-emerald-500 transition-colors duration-500 cursor-pointer"
         [ngClass]="isDarkMode ? 'text-slate-300' : 'text-slate-600'"
       >
-        Instalaciones
+        Servicios
       </button>
       <button
         (click)="scrollearA('testimonios')"
@@ -40,8 +41,9 @@
       </button>
     </div>
 
-    <!-- Controles (Modo Oscuro + Botón) -->
-    <div class="flex items-center gap-4">
+    <!-- Controles Derecha -->
+    <div class="flex items-center gap-3">
+      <!-- Botón Modo Oscuro -->
       <button
         (click)="toggleDarkMode()"
         class="w-10 h-10 flex items-center justify-center rounded-xl hover:text-emerald-500 transition-all duration-500 cursor-pointer border"
@@ -53,7 +55,7 @@
       >
         <svg
           *ngIf="isDarkMode"
-          class="w-5 h-5 animate-fade-in"
+          class="w-5 h-5"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -67,7 +69,7 @@
         </svg>
         <svg
           *ngIf="!isDarkMode"
-          class="w-5 h-5 animate-fade-in"
+          class="w-5 h-5"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -81,13 +83,81 @@
         </svg>
       </button>
 
+      <!-- Botón Agendar (Desktop) -->
       <button
         (click)="scrollearA('seccion-reserva')"
-        class="hidden sm:block px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm rounded-xl transition-all duration-500 hover:-translate-y-0.5 cursor-pointer shadow-md shadow-emerald-500/10"
+        class="hidden sm:block px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm rounded-xl transition-all duration-500 cursor-pointer"
       >
         Agendar ya
       </button>
+
+      <!-- Botón Hamburguesa (Móvil) -->
+      <button
+        (click)="toggleMenuMovil()"
+        type="button"
+        class="md:hidden p-2 rounded-xl border cursor-pointer"
+        [ngClass]="
+          isDarkMode
+            ? 'border-slate-800 bg-slate-900 text-slate-200'
+            : 'border-slate-200 bg-slate-50 text-slate-700'
+        "
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            *ngIf="!menuMovilAbierto"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+          <path
+            *ngIf="menuMovilAbierto"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
     </div>
+  </div>
+
+  <!-- Desplegable Móvil (Flujo normal dentro del nav) -->
+  <div
+    *ngIf="menuMovilAbierto"
+    class="md:hidden px-6 pb-6 pt-2 flex flex-col gap-3 border-t"
+    [ngClass]="isDarkMode ? 'border-slate-900 bg-slate-950' : 'border-slate-100 bg-white'"
+  >
+    <button
+      (click)="scrollearA('instalaciones'); toggleMenuMovil()"
+      type="button"
+      class="w-full text-left font-semibold py-2 transition-colors cursor-pointer"
+      [ngClass]="
+        isDarkMode ? 'text-white hover:text-emerald-400' : 'text-slate-900 hover:text-emerald-600'
+      "
+    >
+      Servicios
+    </button>
+    <button
+      (click)="scrollearA('testimonios'); toggleMenuMovil()"
+      type="button"
+      class="w-full text-left font-semibold py-2 transition-colors cursor-pointer"
+      [ngClass]="
+        isDarkMode ? 'text-white hover:text-emerald-400' : 'text-slate-900 hover:text-emerald-600'
+      "
+    >
+      Casos de Éxito
+    </button>
+    <button
+      (click)="scrollearA('seccion-reserva'); toggleMenuMovil()"
+      type="button"
+      class="w-full text-left font-semibold py-2 transition-colors cursor-pointer"
+      [ngClass]="
+        isDarkMode ? 'text-white hover:text-emerald-400' : 'text-slate-900 hover:text-emerald-600'
+      "
+    >
+      Reservar Cita
+    </button>
   </div>
 </nav>
 
@@ -157,15 +227,15 @@
               : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'
           "
         >
-          Conocer Instalaciones
+          Conocer Servicios
         </button>
       </div>
     </div>
   </section>
 
-  <!-- 2. SECCIÓN DE INSTALACIONES Y TECNOLOGÍA -->
+  <!-- 2. SECCIÓN DE SERVICIOS -->
   <section
-    id="instalaciones"
+    id="servicios"
     class="py-24 px-6 transition-colors duration-700 border-t"
     [ngClass]="isDarkMode ? 'bg-slate-950 border-slate-900' : 'bg-slate-50 border-slate-200/60'"
   >
@@ -180,7 +250,7 @@
           class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 transition-colors duration-500"
           [ngClass]="isDarkMode ? 'text-white' : 'text-slate-900'"
         >
-          Instalaciones y Equipamiento
+          Servicios Especializados
         </h2>
         <p
           class="max-w-2xl mx-auto transition-colors duration-500"

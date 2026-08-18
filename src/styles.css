@@ -23,3 +23,9 @@ body {
   --text-primary: rgba(255, 255, 255, 1);
   --text-muted: rgba(203, 213, 225, 1);
 }
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
