@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#10b981">
+  <!-- Huella principal -->
+  <path d="M12 10c-2.4 0-4.5 1.8-4.5 4.2 0 1.9 1.2 3.3 2.7 3.8.5.2 1.2.5 1.8.5s1.3-.3 1.8-.5c1.5-.5 2.7-1.9 2.7-3.8C16.5 11.8 14.4 10 12 10z"/>
+  <!-- Deditos superiores -->
+  <circle cx="7" cy="8.5" r="1.8"/>
+  <circle cx="10.2" cy="5.8" r="1.8"/>
+  <circle cx="13.8" cy="5.8" r="1.8"/>
+  <circle cx="17" cy="8.5" r="1.8"/>
+</svg>
